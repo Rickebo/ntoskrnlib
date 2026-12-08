@@ -355,6 +355,8 @@ jobs:
             } catch { $contentChanged = $true }
           }
 
+          if ($explicit -eq 'true') { $contentChanged = $true }
+
           $final = $base
           if ($explicit -ne 'true') {
             if ($base -eq $latest -and $contentChanged) {
