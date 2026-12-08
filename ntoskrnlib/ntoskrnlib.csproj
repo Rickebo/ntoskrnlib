@@ -42,6 +42,16 @@
 
 
   <ItemGroup>
-    <ProjectReference Include="..\ntoskrnlib.Common\ntoskrnlib.Common.csproj" />
+    <ProjectReference Include="..\ntoskrnlib.Common\ntoskrnlib.Common.csproj" PrivateAssets="all" />
   </ItemGroup>
+
+  <PropertyGroup>
+    <TargetsForTfmSpecificBuildOutput>$(TargetsForTfmSpecificBuildOutput);IncludeCommonAssembly</TargetsForTfmSpecificBuildOutput>
+  </PropertyGroup>
+
+  <Target Name="IncludeCommonAssembly">
+    <ItemGroup>
+      <BuildOutputInPackage Include="$(TargetDir)ntoskrnlib.Common.dll" Condition="Exists('$(TargetDir)ntoskrnlib.Common.dll')" />
+    </ItemGroup>
+  </Target>
 </Project>
